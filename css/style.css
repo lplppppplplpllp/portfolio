@@ -1,0 +1,375 @@
+@charset "utf-8";
+
+/* ================================
+  Theme
+================================ */
+:root {
+  --bg: #ffffff;
+  --sub-bg: #f4f6f8;
+  --text: #111;
+  --muted: #666;
+  --accent: #1ca9e3;
+  --card: #ffffff;
+  --shadow: 0 10px 28px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: "Montserrat","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+  font-size: 15px;
+  letter-spacing: .05em;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ================================
+  Base
+================================ */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity .3s, transform .3s;
+}
+
+a:hover { opacity: .8; }
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+.wrapper { padding-top: 80px; }
+
+.section { padding: 110px 0; }
+.section:nth-of-type(odd) { background: var(--sub-bg); }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ================================
+  Headings
+================================ */
+.title {
+  font-family: "Cinzel", serif;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-align: center;
+  margin-bottom: 70px;
+  position: relative;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ================================
+  Header
+================================ */
+.header {
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #eee;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 40px;
+}
+
+.header-logo {
+  font-family: "Cinzel", serif;
+  font-size: 22px;
+  letter-spacing: .2em;
+}
+
+.header-logo a { color: var(--text); }
+
+.gnav-list {
+  display: flex;
+  list-style: none;
+}
+
+.gnav-item:not(:last-child) { margin-right: 32px; }
+
+.gnav-item a {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .15em;
+  color: var(--text);
+  position: relative;
+}
+
+.gnav-item a::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: .3s;
+}
+
+.gnav-item a:hover::after { width: 100%; }
+
+/* ================================
+  MV
+================================ */
+.mv {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, #f3f7fb 0%, #ffffff 70%);
+}
+
+.mv-title {
+  font-family: "Cinzel", serif;
+  font-size: 72px;
+  letter-spacing: .25em;
+}
+
+.mv-text {
+  margin-top: 24px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+/* ================================
+  Works
+================================ */
+.works-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+}
+
+.works-item {
+  width: calc(33.333% - 24px);
+  background: var(--card);
+  border: 1px solid #eee;
+  box-shadow: var(--shadow);
+  transition: transform .3s, box-shadow .3s;
+  color: var(--text);
+}
+
+.works-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.12);
+}
+
+.works-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.works-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.works-name {
+  padding: 16px 18px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+.works-info {
+  padding: 0 18px 20px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ================================
+  Event（左画像フルハイト＋フェード）
+================================ */
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+}
+
+.skill-item {
+  position: relative;
+  width: calc(50% - 18px);
+  background: var(--card);
+  border: 1px solid #eee;
+  box-shadow: var(--shadow);
+  display: flex;
+  overflow: hidden; /* はみ出し防止 */
+}
+
+/* 画像コンテナをカード左端に固定 */
+.skill-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 画像本体 */
+.skill-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* フェード用のグラデーション */
+.skill-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.6) 40%,
+    rgba(255,255,255,1) 100%
+  );
+}
+
+/* テキスト側 */
+.skill-body {
+  position: relative;
+  margin-left: 45%;
+  padding: 28px 28px 28px 32px;
+}
+
+.skill-name {
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: .05em;
+}
+
+.skill-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ================================
+  About
+================================ */
+.profile {
+  display: flex;
+  gap: 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.profile-img {
+  max-width: 240px;
+  flex-shrink: 0;
+}
+
+.profile-img img {
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+.profile-body p {
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* ================================
+  Contact
+================================ */
+.contact {
+  text-align: center;
+}
+
+.contact-list { margin-top: 40px; }
+
+.contact-item {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .05em;
+}
+
+/* ================================
+  Footer
+================================ */
+.footer {
+  padding: 40px;
+  background: #111;
+}
+
+.copyright {
+  color: #aaa;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+/* ================================
+  Page Top
+================================ */
+.page-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 46px;
+  height: 46px;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: .85;
+}
+
+/* ================================
+  Responsive
+================================ */
+@media screen and (max-width: 768px) {
+
+  .skill-item {
+    width: 100%;
+  }
+
+  .skill-img {
+    position: relative;
+    width: 100%;
+    height: 200px;
+  }
+
+  .skill-img::after {
+    display: none;
+  }
+
+  .skill-body {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+}
+
